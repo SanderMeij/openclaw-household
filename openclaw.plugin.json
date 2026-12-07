@@ -1,0 +1,20 @@
+{
+  "id": "openclaw-household",
+  "name": "OpenClaw Household",
+  "description": "Shared household storage. No background worker, scheduler client, script payload, or message sender.",
+  "contracts": { "tools": ["household_read", "household_task", "household_shopping", "household_preferences", "household_reminder_read", "household_kitchen_read", "household_recipe", "household_pantry"] },
+  "activation": { "onStartup": false },
+  "configSchema": {
+    "type": "object", "additionalProperties": false,
+    "properties": {
+      "householdId": { "type": "string", "pattern": "^[a-z][a-z0-9-]{0,63}$" },
+      "allowedSenders": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^\\+[1-9][0-9]{7,14}$" } },
+      "whatsappAccountId": { "type": "string", "minLength": 1 },
+      "sharedGroupId": { "type": "string", "pattern": "^[0-9]+@g\\.us$" },
+      "timezone": { "type": "string", "default": "Europe/Amsterdam" },
+      "reminderTime": { "type": "string", "default": "10:00" },
+      "authoritative": { "type": "boolean", "default": false },
+      "policySource": { "type": "string", "enum": ["context", "local"], "default": "context" }
+    }
+  }
+}

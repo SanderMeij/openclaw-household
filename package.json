@@ -1,0 +1,17 @@
+{
+  "name": "@sandermeij/openclaw-household",
+  "version": "0.5.2",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/SanderMeij/openclaw-household.git" },
+  "type": "module",
+  "description": "Shared household storage tools. OpenClaw remains the only reminder scheduler.",
+  "files": ["dist/", "openclaw.plugin.json", "README.md"],
+  "scripts": { "build": "node scripts/build.js", "test": "node --test --test-concurrency=1 test/*.test.js" },
+  "engines": { "node": ">=24.16.0" },
+  "peerDependencies": { "openclaw": "2026.12.3" },
+  "openclaw": {
+    "extensions": ["./dist/index.js"],
+    "compat": { "pluginApi": "=2026.12.3", "minGatewayVersion": "2026.12.3" },
+    "build": { "openclawVersion": "2026.12.3", "pluginSdkVersion": "2026.12.3" }
+  }
+}
